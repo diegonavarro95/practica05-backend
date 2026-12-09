@@ -71,6 +71,10 @@ app.get('/api/v1/pedidos', (req, res) => {
     res.status(200).json(pedidos);
 });
 
+app.get('/api/v1/health', (req, res) => {
+    res.json({ status: 'ok', service: 'tiendaweb-p06', version: '0.6.0' });
+});
+
 
 app.listen(PORT, () => {
     console.log(`[API REST] Servidor corriendo en http://localhost:${PORT}`);
