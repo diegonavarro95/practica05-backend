@@ -16,6 +16,10 @@ app.use('/api/v1/productos', productosRoutes);
 app.use('/api/v1/pedidos', pedidosRoutes);
 app.use('/api/v1/carritos', carritosRoutes);
 
+app.get('/api/v1/health', (req, res) => {
+    res.json({ status: 'ok', service: 'tiendaweb-p07', version: '0.7.0' });
+});
+
 app.use((req, res) => {
     res.status(404).json({ error: "Endpoint no encontrado." });
 });
